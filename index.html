@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shop all types of frames at ClassicFrames. Discover photo, wall, eyeglass and vehicle frames.">
+<title>ClassicFrames | Frames for Every Style</title>
+<style>
+:root{--navy:#172b4d;--navy2:#233f68;--gold:#e9b44c;--bg:#f4f6f8;--ink:#172033;--muted:#667085;--line:#e4e7ec;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.top{background:#10213b;color:#fff;padding:8px 5%;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:var(--navy);color:#fff;padding:16px 5%;display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+.logo{font-size:25px;font-weight:800;letter-spacing:.3px;white-space:nowrap}.logo span{color:var(--gold)}
+.search{display:flex;flex:1;max-width:700px;background:#fff;border-radius:7px;overflow:hidden}.search input{border:0;outline:0;padding:13px;width:100%;font-size:14px}.search button{border:0;background:var(--gold);padding:0 18px;font-weight:700;cursor:pointer}
+.cartbtn{background:transparent;color:#fff;border:1px solid #ffffff66;padding:10px 13px;border-radius:7px;cursor:pointer;font-weight:700;white-space:nowrap}
+nav{background:#233f68;color:#fff;padding:11px 5%;display:flex;gap:25px;overflow:auto;font-size:13px;white-space:nowrap}nav a:hover{text-decoration:underline}
+main{max-width:1200px;margin:auto;padding:22px 18px}
+.hero{background:linear-gradient(115deg,#172b4d,#315783);color:#fff;border-radius:15px;padding:42px 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;overflow:hidden}
+.eyebrow{color:#f4cc77;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0}.hero p{color:#e1e8f1;line-height:1.6;max-width:500px}.primary{display:inline-block;background:var(--gold);color:#18263d;padding:13px 19px;border-radius:7px;font-weight:800;margin-top:10px;border:0;cursor:pointer}
+.hero-art{height:210px;border:1px solid #ffffff40;border-radius:13px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#ffffff26,transparent 60%);font-size:90px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.benefit{background:#fff;border:1px solid var(--line);padding:15px;border-radius:10px;font-size:13px}.benefit b{display:block;margin-bottom:5px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.sectionhead h2{margin:0;font-size:23px}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 10px;text-align:center;cursor:pointer}.category .emoji{font-size:32px}.category b{display:block;margin-top:9px;font-size:13px}.category:hover,.product:hover{box-shadow:0 5px 18px #172b4d14;transform:translateY(-2px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #d0d5dd;background:#fff;padding:8px 12px;border-radius:20px;cursor:pointer;font-size:12px}.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;transition:.15s}.product-img{height:155px;background:#eef1f5;display:grid;place-items:center;font-size:58px}.product-body{padding:13px}.tag{font-size:10px;color:#315783;background:#edf3fa;padding:5px 7px;border-radius:4px}.product h3{font-size:14px;margin:10px 0 6px}.desc{font-size:12px;color:var(--muted);min-height:30px}.price{font-size:18px;font-weight:800;margin:10px 0}.add{width:100%;border:0;background:#ffd36c;padding:10px;border-radius:6px;font-weight:700;cursor:pointer}.add:hover{background:#f2bf4d}
+.note{background:#fff8e8;border:1px solid #f4dfb2;color:#604b1d;padding:13px;border-radius:9px;font-size:12px;line-height:1.5;margin-top:18px}
+footer{background:#10213b;color:#fff;margin-top:40px;padding:30px 5%}.foot{max-width:1160px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.foot p,.foot a{color:#cbd5e1;font-size:13px;line-height:1.7}.foot h3{margin-top:0}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10;justify-content:flex-end}.overlay.open{display:flex}.drawer{background:#fff;width:min(420px,100%);height:100%;padding:22px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eee;border-radius:50%;width:34px;height:34px;cursor:pointer}.cartline{border-bottom:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:10px;font-size:13px}.qty button{border:1px solid var(--line);background:#fff;padding:3px 8px;cursor:pointer}.checkout{width:100%;margin-top:15px;padding:13px;background:var(--navy);color:#fff;border:0;border-radius:7px;font-weight:700;cursor:pointer}.empty{color:var(--muted);padding:30px 0;text-align:center}
+@media(max-width:760px){header{flex-wrap:wrap;gap:12px}.logo{font-size:21px}.search{order:3;flex-basis:100%;max-width:none}.hero{grid-template-columns:1fr;padding:28px 22px}.hero-art{height:130px;font-size:65px}.benefits{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(2,1fr)}.product-img{height:125px}.foot{grid-template-columns:1fr}}
+@media(max-width:360px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span>Welcome to ClassicFrames</span><span>Frames for every style • Every space • Every day</span></div>
+<header>
+  <a class="logo" href="#">Classic<span>Frames</span></a>
+  <div class="search"><input id="search" type="search" placeholder="Search photo, wall, eyeglass frames..." aria-label="Search products"><button onclick="renderProducts()">Search</button></div>
+  <button class="cartbtn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+<nav><a href="#home">Home</a><a href="#categories">Shop by type</a><a href="#products">All frames</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<main id="home">
+  <section class="hero">
+    <div><div class="eyebrow">The ClassicFrames collection</div><h1>Find the frame<br>that fits your style.</h1><p>Explore frames for your photos, walls, eyewear and more. Discover a style you love at ClassicFrames.</p><a class="primary" href="#products">Explore frames →</a></div>
+    <div class="hero-art" aria-label="Decorative frame illustration">▣</div>
+  </section>
+  <section class="benefits">
+    <div class="benefit"><b>◇ Carefully selected styles</b><span>Browse different frame designs and finishes.</span></div>
+    <div class="benefit"><b>▤ Easy ordering</b><span>Add items to your cart and prepare an order.</span></div>
+    <div class="benefit"><b>♡ Help when you need it</b><span>Contact the store for product questions.</span></div>
+  </section>
+  <section id="categories">
+    <div class="sectionhead"><div><h2>Shop by category</h2><p>Choose the type of frame you're looking for.</p></div></div>
+    <div class="categories">
+      <button class="category" onclick="chooseCategory('Photo Frames')"><div class="emoji">🖼️</div><b>Photo Frames</b></button>
+      <button class="category" onclick="chooseCategory('Wall Frames')"><div class="emoji">🏡</div><b>Wall Frames</b></button>
+      <button class="category" onclick="chooseCategory('Eyeglass Frames')"><div class="emoji">👓</div><b>Eyeglass Frames</b></button>
+      <button class="category" onclick="chooseCategory('Other Frames')"><div class="emoji">✨</div><b>Other Frames</b></button>
+    </div>
+  </section>
+  <section id="products">
+    <div class="sectionhead"><div><h2>Popular frames</h2><p>Sample products — replace names, photos and prices with your real products.</p></div></div>
+    <div class="filters" id="filters">
+      <button class="filter active" onclick="chooseCategory('All')">All</button>
+      <button class="filter" onclick="chooseCategory('Photo Frames')">Photo</button>
+      <button class="filter" onclick="chooseCategory('Wall Frames')">Wall</button>
+      <button class="filter" onclick="chooseCategory('Eyeglass Frames')">Eyeglass</button>
+      <button class="filter" onclick="chooseCategory('Other Frames')">Other</button>
+    </div>
+    <div class="products" id="productGrid"></div>
+  </section>
+  <div class="note"><b>Store setup note:</b> The products and prices shown are examples, not real offers. Update them before publishing. The cart works in this demo; online payments, stock tracking and order storage need a payment provider or backend.</div>
+  <section id="about">
+    <div class="sectionhead"><div><h2>About ClassicFrames</h2><p>A place to explore frames for different needs and styles.</p></div></div>
+    <p style="color:#667085;line-height:1.7;font-size:14px">ClassicFrames brings together a variety of frame styles in one easy-to-browse store. Add your own business story, product details, delivery information and return policy here.</p>
+  </section>
+  <section id="contact">
+    <div class="sectionhead"><div><h2>Contact us</h2><p>Questions about a product or an order?</p></div></div>
+    <p style="font-size:14px;color:#667085">Add your store email, customer-support number or WhatsApp contact here before launch.</p>
+  </section>
+</main>
+<footer><div class="foot">
+  <div><h3>ClassicFrames</h3><p>Frames for every style. Add your store description and verified contact information before launch.</p></div>
+  <div><h3>Quick links</h3><a href="#home">Home</a><br><a href="#products">Shop all</a><br><a href="#about">About us</a></div>
+  <div><h3>Customer help</h3><a href="#contact">Contact</a><br><a href="#contact">Shipping information</a><br><a href="#contact">Returns policy</a></div>
+</div></footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+  <aside class="drawer">
+    <div class="drawerhead"><h2>Your cart</h2><button class="close" onclick="closeCart()">✕</button></div>
+    <div id="cartItems"></div>
+    <div id="cartTotal" style="font-weight:800;margin-top:18px"></div>
+    <button class="checkout" onclick="prepareOrder()">Prepare order message</button>
+    <p style="font-size:11px;color:#667085;line-height:1.5">This demo does not take payment or send orders automatically. It prepares a message you can copy and send to the store after you add its contact details.</p>
+  </aside>
+</div>
+<script>
+const products=[
+{id:1,name:"Classic Wooden Photo Frame",category:"Photo Frames",price:399,emoji:"🖼️",desc:"A timeless frame for favourite memories."},
+{id:2,name:"Minimal Wall Frame",category:"Wall Frames",price:599,emoji:"🏡",desc:"A clean look for your home or office."},
+{id:3,name:"Everyday Eyeglass Frame",category:"Eyeglass Frames",price:799,emoji:"👓",desc:"A simple, versatile eyewear style."},
+{id:4,name:"Modern Metal Frame",category:"Other Frames",price:499,emoji:"✨",desc:"A sleek frame with a modern finish."},
+{id:5,name:"Gallery Photo Frame",category:"Photo Frames",price:699,emoji:"📷",desc:"Showcase a special photograph."},
+{id:6,name:"Decorative Wall Frame",category:"Wall Frames",price:899,emoji:"🪞",desc:"Add character to your favourite space."},
+{id:7,name:"Round Eyeglass Frame",category:"Eyeglass Frames",price:999,emoji:"🤓",desc:"A classic round-inspired look."},
+{id:8,name:"Custom Style Frame",category:"Other Frames",price:349,emoji:"⭐",desc:"A versatile option for your collection."}
+];
+let category="All",cart={};
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>(category==="All"||p.category===category)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-img">${p.emoji}</div><div class="product-body"><span class="tag">${p.category}</span><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button class="add" onclick="addToCart(${p.id})">Add to cart</button></div></article>`).join(""):'<p>No matching products. Try another search.</p>';
+ document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",(category==="All"&&b.textContent==="All")||b.textContent===category.replace(" Frames","")));
+}
+function chooseCategory(c){category=c;renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function updateCart(){
+ let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;
+ let entries=Object.entries(cart);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,qty])=>{let p=products.find(x=>x.id==id);return `<div class="cartline"><div><b>${p.name}</b><br>${money(p.price)} × ${qty}</div><div class="qty"><button onclick="changeQty(${id},-1)">−</button> ${qty} <button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">Your cart is empty.</div>';
+ let total=entries.reduce((s,[id,qty])=>s+products.find(p=>p.id==id).price*qty,0);
+ document.getElementById("cartTotal").textContent=entries.length?"Estimated total: "+money(total):"";
+}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById("cartOverlay").classList.add("open");updateCart()}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}
+function prepareOrder(){
+ if(!Object.keys(cart).length){alert("Your cart is empty.");return}
+ let lines=Object.entries(cart).map(([id,qty])=>{let p=products.find(x=>x.id==id);return `${p.name} x ${qty} = ${money(p.price*qty)}`});
+ let total=Object.entries(cart).reduce((s,[id,qty])=>s+products.find(p=>p.id==id).price*qty,0);
+ let message="Hello ClassicFrames, I would like to enquire about this order:\\n"+lines.join("\\n")+"\\nEstimated total: "+money(total)+"\\nPlease confirm availability, delivery charges and payment options.";
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(()=>alert("Order message copied. Add your store contact details and send it to the seller." )).catch(()=>prompt("Copy this order message:",message))}else{prompt("Copy this order message:",message)}
+}
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")renderProducts()});
+renderProducts();updateCart();
+</script>
+</body>
+</html>
